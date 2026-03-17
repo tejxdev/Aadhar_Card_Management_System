@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Aadhaar Record</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', Arial, sans-serif; }
+        .navbar {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 16px 0 12px 0;
+            margin-bottom: 24px;
+        }
+        .navbar .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a {
+            color: #f76b1c;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-right: 18px;
+            text-decoration: none;
+        }
+        .navbar a:last-child { margin-right: 0; }
+        .form-box {
+            max-width: 500px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+            padding: 32px 40px 40px 40px;
+        }
+        h1 {
+            color: #f76b1c;
+            text-align: center;
+            margin-bottom: 28px;
+            font-size: 2.1rem;
+            letter-spacing: 1px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #f76b1c;
+        }
+        input[type="text"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #fafafa;
+            transition: border 0.2s;
+        }
+        input[type="text"]:focus, input[type="date"]:focus, select:focus, textarea:focus {
+            border: 1.5px solid #f76b1c;
+            outline: none;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px 0;
+            font-size: 1.1rem;
+            background: linear-gradient(90deg, #fda085 0%, #f76b1c 100%);
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+        .btn:hover {
+            background: linear-gradient(90deg, #f76b1c 0%, #fda085 100%);
+        }
+        .error {
+            color: #b00020;
+            background: #ffe7e6;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="container">
+            <div>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+            </div>
+            <div>
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+    </div>
+    <div class="form-box">
+        <h1>Add New Aadhaar Record</h1>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        <form method="POST" enctype="multipart/form-data">
+            <label>Name:</label>
+            <input type="text" name="name" value="{{ request.form.get('name', '') }}" required>
+            <label>DOB:</label>
+            <input type="date" name="dob" value="{{ request.form.get('dob', '') }}" required>
+            <label>Gender:</label>
+            <select name="gender">
+                <option {% if request.form.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+                <option {% if request.form.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+            </select>
+            <label>Address:</label>
+            <textarea name="address" required>{{ request.form.get('address', '') }}</textarea>
+            <label>Phone:</label>
+            <input type="text" name="phone" value="{{ request.form.get('phone', '') }}" required>
+            <label>Aadhaar Number:</label>
+            <input type="text" name="aadhaar" value="{{ request.form.get('aadhaar', '') }}" required>
+
+            <label>Photo:</label>
+            <input type="file" name="photo" accept="image/*">
+            <label>Fingerprint (optional):</label>
+            <input type="file" name="fingerprint" accept="image/*">
+
+            <button type="submit" class="btn">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

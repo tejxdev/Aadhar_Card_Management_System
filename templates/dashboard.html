@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Aadhaar Records</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', Arial, sans-serif; }
+        .navbar {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 16px 0 12px 0;
+            margin-bottom: 24px;
+        }
+        .navbar .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a {
+            color: #f76b1c;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-right: 18px;
+            text-decoration: none;
+        }
+        .navbar a:last-child { margin-right: 0; }
+        .logout { background: #777 !important; }
+        .actions .btn { min-width: 120px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="container">
+            <div>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+            </div>
+            <div>
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <div class="stats">
+            <div class="card">
+                <h2>{{ total_users }}</h2>
+                <p>Total Records</p>
+            </div>
+            <div class="card">
+                <h2>{{ male_users }}</h2>
+                <p>Male Users</p>
+            </div>
+            <div class="card">
+                <h2>{{ female_users }}</h2>
+                <p>Female Users</p>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 28px;">
+            <h2 style="text-align: center; color: #333; margin-bottom: 14px;">Recent Entries</h2>
+            {% if recent_entries %}
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f76b1c; color: #fff;">
+                            <th style="padding: 10px;">ID</th>
+                            <th style="padding: 10px;">Name</th>
+                            <th style="padding: 10px;">DOB</th>
+                            <th style="padding: 10px;">Gender</th>
+                            <th style="padding: 10px;">Aadhaar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in recent_entries %}
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 10px; text-align: center;">{{ u.id }}</td>
+                            <td style="padding: 10px;">{{ u.name }}</td>
+                            <td style="padding: 10px; text-align: center;">{{ u.dob }}</td>
+                            <td style="padding: 10px; text-align: center;">{{ u.gender }}</td>
+                            <td style="padding: 10px; text-align: center;">{{ u.aadhaar_number }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p style="text-align: center; color: #555;">No recent entries yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="actions">
+            <a href="/export/csv" class="btn" style="background: #28a745;">Export CSV</a>
+            <a href="/export/excel" class="btn" style="background: #1e88e5;">Export Excel</a>
+            <a href="/" class="btn">View Records</a>
+            <a href="/add" class="btn">Add New Record</a>
+            <a href="/logout" class="btn logout">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

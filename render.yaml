@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: aadhaar-card-system
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: FLASK_SECRET_KEY
+        sync: false
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: MYSQL_DATABASE
+        sync: false
+  
+  - type: mysql
+    name: aadhaar-mysql-db
+    plan: free
+    ipAllowList: []
